@@ -5,7 +5,7 @@
 ```bash
 ./start.sh          # tự mở trình duyệt tại http://localhost:5173
 # hoặc
-npm start           # node server.js, không cần cài gói nào
+npm start           # node scripts/serve.js, không cần cài gói nào
 npm run demo        # mở thẳng dashboard, bỏ qua đăng nhập
 ```
 
@@ -27,3 +27,7 @@ Cấu trúc:
 - `assets/js/charts.js` chart SVG: line, bar, histogram, hbar có khoảng tin cậy, diverging, donut, funnel, heatmap, scatter, flow, sparkline, ring
 - `assets/js/app.js` đăng nhập, wizard, giả lập thu thập, ⌘K
 - `assets/js/dash.js` dashboard và các trang
+
+## Deploy lên Vercel
+
+Đây là trang tĩnh, Vercel chỉ cần phục vụ thẳng các file trong thư mục gốc. Server chạy máy (`scripts/serve.js`) nằm trong `.vercelignore` nên Vercel không biến nó thành hàm Node.

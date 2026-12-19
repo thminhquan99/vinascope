@@ -4,7 +4,7 @@
   "private": true,
   "description": "Prototype HTML tĩnh: phân tích hành vi khách hàng qua 4 lăng kính (dữ liệu mô phỏng)",
   "scripts": {
-    "start": "node server.js",
-    "demo": "node server.js & sleep 1 && open 'http://localhost:5173/?demo=1#/app/overview'"
+    "start": "node scripts/serve.js",
+    "demo": "node scripts/serve.js & sleep 1 && open 'http://localhost:5173/?demo=1#/app/overview'"
   }
 }
