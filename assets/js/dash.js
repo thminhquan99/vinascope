@@ -90,8 +90,8 @@
     shell('overview', '<b>Tổng quan</b>', inner);
     CH.mount(c3, CH.heatmap({ rows: ['Quá ngọt', 'Bao bì mới X', 'Tăng giá 1L', 'Mốc phí giao', 'Hết hàng Q7', 'Sữa chua nhà'], cols: ['1', '2', '3', '4'], values: [[0.6, 0.8, 1, 0.9], [0.2, null, 0.7, 1], [1, null, null, 0.7], [null, null, 1, null], [0.3, null, 0.2, 1], [null, 1, 0.3, null]], min: 0, max: 1, fmt: v => fmt.n(v, 1), tipFmt: v => 'Độ mạnh ' + fmt.n(v, 1), labelW: 88, cellH: 26 }));
     CH.mount(c2, CH.line({ labels: D.DAYS, series: [{ name: 'Đã lọc rác', values: D.signalFiltered, area: true }, { name: 'Chưa lọc', values: D.signalDaily, dash: true, color: '#aeaeb2', width: 1.25 }], height: 200, markers: [{ i: 52, label: '11/11' }], yFmt: v => fmt.n(v), tipFmt: v => fmt.n(v) + ' tín hiệu' }));
-    CH.mount(c1, CH.hbars({ rows: [{ label: '4. Rời bỏ', v: 7.97 + 13.16 + 8.27 + 3.80 }, { label: '3. Nhu cầu ẩn', v: 2.52 + 0.58 + 7.74 }, { label: '1. Chuyển hãng', v: 0, tip: 'Không tính thành tiền, chỉ dùng để tăng độ tin' }, { label: '2. Biến tấu', v: 0, tip: 'Không tính thành tiền, đưa vào danh sách ý tưởng cần thử' }].filter(r => S().mods.includes(+r.label[0])), fmt: v => v ? fmt.n(v, 1) + ' tr' : '—', labelW: 110, valW: 54 }));
-    const brief = ['Hôm nay có {5} vấn đề đủ dữ liệu để bắt tay vào làm. Đáng làm nhất là chuyện {“quá ngọt”}: mình đã có dòng ít đường, vậy mà mỗi tháng vẫn có {420} lượt tìm không ra.', 'Từ khi sữa tươi 1L tăng giá, hãng B hút khách của mình mạnh hơn hẳn quy mô của họ ({ESI 1,41}). Ngoài ra, {30%} khách cũ của sản phẩm X vẫn chưa nhận ra bao bì mới.'];
+    CH.mount(c1, CH.hbars({ rows: [{ label: '4. Rời bỏ', v: 1.59 + 2.63 + 1.65 + 0.76 }, { label: '3. Nhu cầu ẩn', v: 2.52 + 0.58 + 7.74 }, { label: '1. Chuyển hãng', v: 0, tip: 'Không tính thành tiền, chỉ dùng để tăng độ tin' }, { label: '2. Biến tấu', v: 0, tip: 'Không tính thành tiền, đưa vào danh sách ý tưởng cần thử' }].filter(r => S().mods.includes(+r.label[0])), fmt: v => v ? fmt.n(v, 1) + ' tr' : '—', labelW: 110, valW: 54 }));
+    const brief = ['Hôm nay có {5} vấn đề đủ dữ liệu để bắt tay vào làm. Đáng làm nhất là mốc miễn phí giao {129.000 đ}: mỗi tháng có {640} giỏ dừng ngay dưới mốc rồi bị bỏ. Kế đến là chuyện {“quá ngọt”}: mình đã có dòng ít đường, vậy mà mỗi tháng vẫn có {420} lượt tìm không ra.', 'Từ khi sữa tươi 1L tăng giá, hãng B hút khách của mình mạnh hơn hẳn quy mô của họ ({ESI 1,41}). Ngoài ra, {30%} khách cũ của sản phẩm X vẫn chưa nhận ra bao bì mới.'];
     const typeBrief = () => typeInto($('#brief'), brief.map(p => '<p>' + p.replace(/\{(.+?)\}/g, '<span class="n" data-tip="Khớp bảng tính ✓">$1</span>') + '</p>').join(''));
     typeBrief(); $('#rebrief').onclick = typeBrief;
   };
@@ -243,7 +243,7 @@
       `<div class="grid g6 fadein">
         ${mOn('m41') ? kpi('Khách sắp bỏ đi', tx ? '412' : '—', 'khả năng mua tiếp dưới 30%', { info: 'Dựa trên nhịp mua của chính từng khách (mô hình BG/NBD), không dùng một mốc chung kiểu “60 ngày không mua”.' }) : ''}
         ${mOn('m42') ? kpi('Doanh thu có thể mất', tx ? '96,4<small>tr / 90 ngày</small>' : '—', 'đã nhân biên lợi nhuận gộp 41% <span class="tag" style="height:16px">ĐXM</span>') : ''}
-        ${mOn('m43') ? kpi('Cửa hàng mất khách bất thường', tx ? 'CH Q.7 – 03' : '—', tx ? '21,4%, nơi khác khoảng 8,1%' : '') : ''}
+        ${mOn('m43') ? kpi('Cửa hàng mất khách bất thường', tx ? 'CH Q.7 – 03' : '—', tx ? '21,4%, nơi khác khoảng 8,6%' : '') : ''}
         ${mOn('m44') ? kpi('Hết hàng làm mất thêm khách', tx && has(['N10']) ? '+11,8<small>đã tính độ tin</small>' : '—', 'so với khách không gặp hết hàng') : ''}
         ${mOn('m45') ? kpi('Khách mua lại bao bì mới SP X', tx && has(['N11']) ? '70%' : '—', 'còn 214 khách chưa mua lại') : ''}
         ${mOn('m46') ? kpi('Biết được lý do', tx ? '78%' : '—', 'còn lại ghi “chưa rõ”') : ''}
@@ -331,14 +331,15 @@
     bindGo(root);
   }
   function whatIf() {
-    let p = 0.8, cr = 0.12, v = 62500, n = 108, sp = 180000;
-    const calc = () => { const a = 420 * p * cr * v / 1e6, b = n * sp * 0.41 / 1e6; return { a, b, t: a + b, sc: (a + b) * 0.9 }; };
-    const out = () => { const r = calc(); $('#wi-out').innerHTML = `<div class="kv"><dt>Tìm không ra</dt><dd class="mono">420 × ${fmt.n(p, 2)} × ${fmt.pct(cr, 0)} × ${fmt.n(v)} đ = <b>${fmt.n(r.a, 2)} tr</b></dd><dt>Khách lỡ nhịp</dt><dd class="mono">${n} × ${fmt.n(sp)} đ × 41% = <b>${fmt.n(r.b, 2)} tr</b></dd><dt>Sau khi tính độ tin</dt><dd><b style="font-size:18px">${fmt.n(r.sc, 2)} tr / tháng</b> <span class="muted xs">(trước: 9,44 tr)</span></dd></div>`; };
+    let p = 0.8, cr = 0.12, v = 62500, n = 108, sp = 180000, w = 0.2;
+    const calc = () => { const a = 420 * p * cr * v / 1e6, b = n * sp * 0.41 * w / 1e6; return { a, b, t: a + b, sc: (a + b) * 0.9 }; };
+    const out = () => { const r = calc(); $('#wi-out').innerHTML = `<div class="kv"><dt>Tìm không ra</dt><dd class="mono">420 × ${fmt.n(p, 2)} × ${fmt.pct(cr, 0)} × ${fmt.n(v)} đ = <b>${fmt.n(r.a, 2)} tr</b></dd><dt>Khách lỡ nhịp</dt><dd class="mono">${n} × ${fmt.n(sp)} đ × 41% × ${fmt.pct(w, 0)} = <b>${fmt.n(r.b, 2)} tr</b></dd><dt>Sau khi tính độ tin</dt><dd><b style="font-size:18px">${fmt.n(r.sc, 2)} tr / tháng</b> <span class="muted xs">(trước: 3,70 tr)</span></dd></div>`; };
     modal({
       title: 'Thử đổi giả định · Quá ngọt, muốn ít đường', width: '560px', body: `<p class="small muted" style="margin-bottom:12px">Giả định nào cũng ghi rõ lấy từ đâu. Kéo thử để xem số tiền thay đổi ra sao; có số thật thì thay vào.</p>
       <div class="paramrow"><div class="pl"><div class="t">Khả năng khách mua nơi khác</div><div class="d">0,8 theo Harris Poll cho Google Cloud, 2022 (ĐXM)</div></div><span class="num small" id="v1" style="width:36px;text-align:right">0,80</span>${slider(p, 0.2, 1, 0.05, x => { p = x; $('#v1').textContent = fmt.n(x, 2); out(); })}</div>
       <div class="paramrow"><div class="pl"><div class="t">Tỷ lệ mua bình thường</div><div class="d">12% (MP)</div></div><span class="num small" id="v2" style="width:36px;text-align:right">12%</span>${slider(cr, 0.02, 0.3, 0.01, x => { cr = x; $('#v2').textContent = fmt.pct(x, 0); out(); })}</div>
       <div class="paramrow"><div class="pl"><div class="t">Số khách lỡ nhịp do ngọt</div><div class="d">từ mô hình BG/NBD (MP)</div></div><span class="num small" id="v3" style="width:36px;text-align:right">108</span>${slider(n, 20, 300, 1, x => { n = x; $('#v3').textContent = x; out(); })}</div>
+      <div class="paramrow"><div class="pl"><div class="t">Tỷ lệ khách kéo lại được</div><div class="d">20%, nhóm tự đặt, chưa có cơ sở (MP)</div></div><span class="num small" id="v4" style="width:36px;text-align:right">20%</span>${slider(w, 0.05, 0.6, 0.05, x => { w = x; $('#v4').textContent = fmt.pct(x, 0); out(); })}</div>
       <div class="card flat" style="margin-top:14px" id="wi-out"></div>`,
       foot: `<button class="btn" data-close>Đóng</button><button class="btn primary" id="wi-save">Lưu giả định</button>`,
       onMount: m => { out(); $('#wi-save', m).onclick = () => { UI.closeLayer(); toast('Đã lưu. Lần chạy tới sẽ dùng giả định này.'); }; }

@@ -119,7 +119,7 @@
     { id: 'T2', mod: [3, 4], plant: 'Tháng 6, sản phẩm X đổi bao bì và tên. 30% khách cũ không mua bản mới, nhiều người tìm bằng tên cũ', expect: 'Tỷ lệ chuyển sang bản mới thấp, lượt tìm tên cũ ra 0', found: 'Tỷ lệ mua lại bản mới 70%; 96 lượt tìm “sữa X” ra 0 kết quả', lag: '1 ngày', ok: true },
     { id: 'T3', mod: [3], plant: 'Mỗi tháng 420 lượt tìm “ít đường”, “it duong”, “không ngọt” ra 0 kết quả dù danh mục có dòng ít đường', expect: 'Nguyên nhân “có hàng nhưng tìm không ra”, kèm từ đồng nghĩa', found: '420 lượt, gán “có hàng nhưng tìm không ra”, gợi ý 6 từ đồng nghĩa', lag: '0 ngày', ok: true },
     { id: 'T4', mod: [2], plant: 'Phong trào làm sữa chua tại nhà tăng dần 8 tuần. Giỏ có sữa đặc + sữa chua tăng theo', expect: 'Biến tấu đang lan, loại “mở rộng cách dùng”, lift cao', found: '86 người, tốc độ lan 2,3; lift sữa đặc × sữa chua 2,8', lag: '1 ngày', ok: true },
-    { id: 'T5', mod: [4], plant: 'Một cửa hàng hết sữa chua 2 tuần. Khách quen trễ nhịp nhiều hơn hẳn', expect: 'Nhóm rời bỏ bất thường, gắn đúng lần hết hàng', found: 'CH Quận 7 – 03: rời bỏ 21,4% so trung vị 8,1%; gắn sự cố hết hàng', lag: '0,5 ngày', ok: true },
+    { id: 'T5', mod: [4], plant: 'Một cửa hàng hết sữa chua 2 tuần. Khách quen trễ nhịp nhiều hơn hẳn', expect: 'Nhóm rời bỏ bất thường, gắn đúng lần hết hàng', found: 'CH Quận 7 – 03: rời bỏ 21,4% so trung vị 8,6%; gắn sự cố hết hàng', lag: '0,5 ngày', ok: true },
     { id: 'T6', mod: [3], plant: 'Nhiều giỏ dồn ở 110.000–128.999 đ rồi bị bỏ', expect: 'Mốc phí giao chặn đơn, gợi ý món nhỏ vượt mốc', found: 'Giỏ dồn dưới mốc gấp 2,14 lần; 640 giỏ bỏ mỗi tháng; gợi ý thêm món 15–25k', lag: '0 ngày', ok: true },
     { id: 'T7', mod: [2, 3], plant: '30 bình luận pha loãng sữa vì quá ngọt, cùng lúc với T3', expect: 'Nối chủ đề “quá ngọt” qua mục 2 và 3', found: '3 nguồn độc lập cùng thấy chuyện “Quá ngọt”', lag: '1 ngày', ok: true },
     { id: 'T8', mod: [1, 2, 3, 4], plant: 'Nhiễu: 300 bình luận rác, 1 tài khoản đăng 40 lần, đợt sale 11/11', expect: 'Không báo nhầm', found: 'Đã lọc 300 bình luận rác và 39 bài trùng, tách riêng đợt 11/11. Không gợi ý nào sinh ra từ nhiễu', lag: '—', ok: true, noise: true },
@@ -270,46 +270,46 @@
 
   // --------- Themes (cross-lens) -----------
   const THEMES = [
-    { id: 'TH1', name: 'Quá ngọt, muốn ít đường', lens: [1, 2, 3, 4], evs: 10.49, c: 0.90, score: 9.44, s: 3, scen: ['T3', 'T7'], kind: 'money' },
-    { id: 'TH2', name: 'Không nhận ra bao bì mới của sản phẩm X', lens: [3, 4], evs: 13.74, c: 0.62, score: 8.52, s: 1, scen: ['T2'], kind: 'money' },
-    { id: 'TH3', name: 'Tăng giá sữa tươi 1L đẩy khách sang hãng B', lens: [1, 4], evs: 8.27, c: 0.81, score: 6.70, s: 2, scen: ['T1'], kind: 'money' },
+    { id: 'TH1', name: 'Quá ngọt, muốn ít đường', lens: [1, 2, 3, 4], evs: 4.11, c: 0.90, score: 3.70, s: 3, scen: ['T3', 'T7'], kind: 'money' },
+    { id: 'TH2', name: 'Không nhận ra bao bì mới của sản phẩm X', lens: [3, 4], evs: 3.21, c: 0.62, score: 1.99, s: 1, scen: ['T2'], kind: 'money' },
+    { id: 'TH3', name: 'Tăng giá sữa tươi 1L đẩy khách sang hãng B', lens: [1, 4], evs: 1.65, c: 0.81, score: 1.34, s: 2, scen: ['T1'], kind: 'money' },
     { id: 'TH4', name: 'Mốc miễn phí giao 129.000 đ chặn đơn', lens: [3], evs: 7.74, c: 0.84, score: 6.50, s: 0, scen: ['T6'], kind: 'money' },
-    { id: 'TH5', name: 'Hết sữa chua 2 tuần tại CH Quận 7 – 03', lens: [4], evs: 3.80, c: 0.74, score: 2.81, s: 0, scen: ['T5'], kind: 'money' },
+    { id: 'TH5', name: 'Hết sữa chua 2 tuần tại CH Quận 7 – 03', lens: [4], evs: 0.76, c: 0.74, score: 0.56, s: 0, scen: ['T5'], kind: 'money' },
     { id: 'TH6', name: 'Làm sữa chua tại nhà bằng sữa đặc', lens: [2], evs: 0, c: 0.88, score: 0, s: 2, scen: ['T4'], kind: 'idea' },
   ];
 
   const SUGGESTIONS = [
     {
       id: 'S1', theme: 'TH1', title: 'Cho ô tìm kiếm hiểu “ít đường”, rồi nhắn 108 khách lỡ nhịp về dòng ít đường',
-      lens: [1, 2, 3, 4], score: 9.44, c: 0.90, owner: 'Đội eShop', status: 'Mới',
+      lens: [1, 2, 3, 4], score: 3.70, c: 0.90, owner: 'Đội eShop', status: 'Mới',
       body: [
         'Mình đã có dòng sữa tươi ít đường, vậy mà mỗi tháng vẫn có {420} lượt khách gõ “ít đường”, “it duong”, “không ngọt” rồi không thấy gì. Tức là khách không tìm ra, chứ không phải mình thiếu sản phẩm.',
-        'Chuyện “ngọt quá” còn hiện ra ở ba chỗ khác: {108} khách thành viên lâu rồi chưa quay lại và có nhắc tới độ ngọt, {34} người tự pha loãng sữa cho bớt ngọt (tăng {40%} trong 4 tuần), và {21} trên {60} người bỏ sang hãng khác nói lý do là ngọt.',
+        'Chuyện “ngọt quá” còn hiện ra ở ba chỗ khác: {108} khách thành viên lâu rồi chưa quay lại và có nhắc tới độ ngọt, {34} người tự pha loãng sữa cho bớt ngọt (tăng {40%} trong 4 tuần), và {21} trên {112} người bỏ sang hãng khác nói lý do là ngọt.',
       ],
       actions: ['Thêm 6 từ đồng nghĩa vào ô tìm kiếm: ít đường, it duong, không ngọt, khong ngot, giảm đường, ít ngọt', 'Nhắn giới thiệu dòng ít đường cho 54 trong số 108 khách lâu chưa quay lại, 54 người còn lại làm nhóm đối chứng', 'Sau 30 ngày, so số khách quay lại giữa hai nhóm'],
-      trace: [['Tìm không ra', '420 × 0,8 × 12% × 62.500 đ', '2,52 tr'], ['Khách lỡ nhịp vì ngọt', '108 × 180.000 đ × 41%', '7,97 tr'], ['Tổng tiền', '', '10,49 tr'], ['Độ tin', 'min(1; 0,69 × (1 + 0,15 × 2))', '0,90'], ['Sau khi tính độ tin', '10,49 × 0,90', '9,44 tr / tháng']],
+      trace: [['Tìm không ra', '420 lượt × 0,8 × 12% × 62.500 đ', '2,52 tr'], ['Khách lỡ nhịp vì ngọt', '108 khách × 180.000 đ/tháng × 41% × 20% kéo lại được (giả định)', '1,59 tr'], ['Tổng tiền', '', '4,11 tr'], ['Độ tin', 'min(1; 0,69 × (1 + 0,15 × 2))', '0,90'], ['Sau khi tính độ tin', '4,11 × 0,90', '3,70 tr / tháng']],
       evidence: [['N5', 'r-n5-1'], ['N1', 'r-n1-2'], ['N3', 'r-n3-1'], ['N2', 'r-n2-2'], ['N8', 'r-n8-1']],
     },
     {
       id: 'S2', theme: 'TH2', title: 'Cho ô tìm kiếm hiểu tên cũ của sản phẩm X, rồi báo 214 khách cũ về bao bì mới',
-      lens: [3, 4], score: 8.52, c: 0.62, owner: 'Marketing', status: 'Mới',
+      lens: [3, 4], score: 1.99, c: 0.62, owner: 'Marketing', status: 'Mới',
       body: [
         'Từ khi sản phẩm X đổi tên và bao bì hồi tháng 6, chỉ {70%} khách cũ mua lại bản mới. {214} khách vẫn chưa mua, và mỗi tháng có {96} lượt tìm bằng tên cũ mà không ra gì.',
         'Chưa thấy ai chê công thức mới, nên nhiều khả năng khách chỉ không nhận ra sản phẩm. Độ tin vẫn còn thấp vì mới có một nguồn cho thấy điều này.',
       ],
       actions: ['Cho eShop hiểu “sữa X” và 3 cách gõ khác đều là tên mới', 'Gửi ảnh bao bì cũ và mới đặt cạnh nhau cho 107 khách, 107 khách còn lại làm nhóm đối chứng', 'Sau 4 tuần, xem có thêm bao nhiêu khách mua bản mới'],
-      trace: [['Khách chưa mua bản mới', '214 × 150.000 đ × 41%', '13,16 tr'], ['Tìm tên cũ không ra', '96 × 0,8 × 12% × 62.500 đ', '0,58 tr'], ['Tổng tiền', '', '13,74 tr'], ['Độ tin', 'Wilson, chưa có nguồn đối chiếu', '0,62'], ['Sau khi tính độ tin', '13,74 × 0,62', '8,52 tr / tháng']],
+      trace: [['Khách chưa mua bản mới', '214 khách × 150.000 đ/tháng × 41% × 20% kéo lại được (giả định)', '2,63 tr'], ['Tìm tên cũ không ra', '96 lượt × 0,8 × 12% × 62.500 đ', '0,58 tr'], ['Tổng tiền', '', '3,21 tr'], ['Độ tin', 'Wilson, chưa có nguồn đối chiếu', '0,62'], ['Sau khi tính độ tin', '3,21 × 0,62', '1,99 tr / tháng']],
       evidence: [['N5', 'r-n5-2'], ['N11', 'r-n11-1'], ['N8', 'r-n8-2']],
     },
     {
       id: 'S3', theme: 'TH3', title: 'Sau đợt tăng giá sữa tươi 1L, hãng B đang hút khách của mình mạnh bất thường',
-      lens: [1, 4], score: 6.70, c: 0.81, owner: 'Kinh doanh', status: 'Đang thử',
+      lens: [1, 4], score: 1.34, c: 0.81, owner: 'Kinh doanh', status: 'Đang thử',
       body: [
         '{9} ngày sau đợt tăng giá 8%, khách bắt đầu đi nhiều hơn đến: từ tuần 37, chỉ số đến – đi rơi từ {+0,06} xuống {−0,46}. Trong {112} người bỏ đi có {63} người sang hãng B, dù B chỉ chiếm 40% nhóm đối thủ. Nói cách khác, B đang hút khách gấp {1,41} lần quy mô của họ (mức đáng lo là 1,3).',
         'Có {42%} người nói lý do là giá (tính chặt nhất cũng không dưới 33%). Mới có {17%} quay lại, nên phần lớn khách đã mất vẫn chưa về.',
       ],
       actions: ['Thử ưu đãi mua 2 hộp 1L cho 56 khách đã thôi mua sữa tươi, 56 khách khác làm nhóm đối chứng', 'Theo dõi hãng B hằng tuần, báo động nếu chỉ số vượt 1,5'],
-      trace: [['Khách thôi mua sữa tươi', '112 × 180.000 đ × 41%', '8,27 tr'], ['Độ tin', 'min(1; 0,69 × 1,15)', '0,81'], ['Sau khi tính độ tin', '8,27 × 0,81', '6,70 tr / tháng']],
+      trace: [['Khách thôi mua sữa tươi', '112 khách × 180.000 đ/tháng × 41% × 20% kéo lại được (giả định)', '1,65 tr'], ['Độ tin', 'min(1; 0,69 × 1,15)', '0,81'], ['Sau khi tính độ tin', '1,65 × 0,81', '1,34 tr / tháng']],
       evidence: [['N1', 'r-n1-1'], ['N2', 'r-n2-1'], ['N8', 'r-n8-3'], ['N9', 'r-n9-1']],
     },
     {
@@ -320,17 +320,17 @@
         'Riêng bước “Xem phí giao” đã làm mất {28%} số giỏ, nhiều nhất trong cả quá trình thanh toán.',
       ],
       actions: ['Hiện 3 món 15–25k (sữa chua, Probi) khi giỏ ở 110–129k', 'Chạy A/B test 2 tuần, xem có thêm bao nhiêu giỏ trong khoảng này đặt hàng thành công'],
-      trace: [['Giỏ kẹt dưới mốc bị bỏ', '640 × 118.000 đ × 41% × 25% cứu được', '7,74 tr'], ['Độ tin', 'Wilson n = 640', '0,84'], ['Sau khi tính độ tin', '7,74 × 0,84', '6,50 tr / tháng']],
+      trace: [['Giỏ kẹt dưới mốc bị bỏ', '640 giỏ × 118.000 đ × 41% × 25% kéo lại được (giả định)', '7,74 tr'], ['Độ tin', 'Wilson n = 640', '0,84'], ['Sau khi tính độ tin', '7,74 × 0,84', '6,50 tr / tháng']],
       evidence: [['N6', 'r-n6-1'], ['N11', 'r-n11-2']],
     },
     {
       id: 'S5', theme: 'TH5', title: 'Ưu tiên hàng sữa chua cho CH Quận 7 – 03 và gọi lại 58 khách quen',
-      lens: [4], score: 2.81, c: 0.74, owner: 'Điều phối hàng', status: 'Đã giao',
+      lens: [4], score: 0.56, c: 0.74, owner: 'Điều phối hàng', status: 'Đã giao',
       body: [
-        'Cửa hàng này hết sữa chua {14} ngày liền, và {21,4%} khách quen đã bỏ đi, trong khi ở các cửa hàng khác chỉ khoảng {8,1%}. Khách từng gặp cảnh hết hàng bỏ đi nhiều hơn khách tương tự {11,8} điểm phần trăm.',
+        'Cửa hàng này hết sữa chua {14} ngày liền, và {21,4%} khách quen đã bỏ đi, trong khi ở các cửa hàng khác chỉ khoảng {8,6%}. Khách từng gặp cảnh hết hàng bỏ đi nhiều hơn khách tương tự {11,8} điểm phần trăm.',
       ],
       actions: ['Luôn giữ sẵn lượng sữa chua đủ bán 3 ngày ở cửa hàng này', 'Gọi lại 29 trong 58 khách lâu chưa quay lại, 29 khách còn lại làm nhóm đối chứng'],
-      trace: [['Gặp hết hàng rồi không quay lại', '58 × 160.000 đ × 41%', '3,80 tr'], ['Độ tin', 'Wilson n = 58', '0,74'], ['Sau khi tính độ tin', '3,80 × 0,74', '2,81 tr / tháng']],
+      trace: [['Gặp hết hàng rồi không quay lại', '58 khách × 160.000 đ/tháng × 41% × 20% kéo lại được (giả định)', '0,76 tr'], ['Độ tin', 'Wilson n = 58', '0,74'], ['Sau khi tính độ tin', '0,76 × 0,74', '0,56 tr / tháng']],
       evidence: [['N10', 'r-n10-1'], ['N8', 'r-n8-4'], ['N9', 'r-n9-2']],
     },
     {
@@ -395,6 +395,9 @@
     { id: 'R-0416', when: '17/12/2026 08:00', dur: '3 phút 38 giây', cost: 0.70, found: '6/7', sug: 5, fa: '1/6', by: 'Tự động' },
     { id: 'R-0415', when: '16/12/2026 08:00', dur: '3 phút 47 giây', cost: 0.72, found: '5/7', sug: 5, fa: '2/7', by: 'Tự động' },
   ];
+
+  const byScore = (a, b) => (b.score || -1) - (a.score || -1);
+  THEMES.sort(byScore); SUGGESTIONS.sort(byScore);
 
   window.DATA = {
     SOURCES, MODULES, SCENARIOS, THEMES, SUGGESTIONS, WATCHLIST, RECORDS, RUNS,

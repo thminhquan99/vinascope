@@ -112,7 +112,7 @@
   }
   function loginArt() {
     return `<div class="login-art">
-      <div class="card" style="padding:14px 16px"><div class="row"><span class="xs muted">Việc nên làm đầu tiên</span><span class="spacer"></span><span class="tag dark">3 nguồn cùng thấy</span></div><div style="font-size:15px;font-weight:600;margin-top:6px">Quá ngọt, muốn ít đường</div><div class="row" style="margin-top:8px;gap:18px"><div><div class="xs muted">Mỗi tháng</div><div style="font-size:20px;font-weight:600">9,44 tr<small class="muted" style="font-size:12px;font-weight:400"> / tháng</small></div></div><div><div class="xs muted">Độ tin</div><div style="font-size:20px;font-weight:600">0,90</div></div></div></div>
+      <div class="card" style="padding:14px 16px"><div class="row"><span class="xs muted">Một gợi ý mẫu</span><span class="spacer"></span><span class="tag dark">3 nguồn cùng thấy</span></div><div style="font-size:15px;font-weight:600;margin-top:6px">Quá ngọt, muốn ít đường</div><div class="row" style="margin-top:8px;gap:18px"><div><div class="xs muted">Mỗi tháng</div><div style="font-size:20px;font-weight:600">3,70 tr<small class="muted" style="font-size:12px;font-weight:400"> / tháng</small></div></div><div><div class="xs muted">Độ tin</div><div style="font-size:20px;font-weight:600">0,90</div></div></div></div>
       <div class="grid g2" style="gap:10px"><div class="card kpi"><div class="k-l">Khách đến – đi</div><div class="k-v">−0,46</div><div class="k-spark">${CH.spark(D.switchBalance.slice(28), 150, 24)}</div></div><div class="card kpi"><div class="k-l">Bắt đúng tình huống</div><div class="k-v">7/7</div><div class="k-d">không bị dữ liệu rác đánh lừa</div></div></div>
       <div class="card" style="padding:12px 14px;margin-top:10px"><div class="row" style="gap:10px"><div class="sug-h"><div class="ai">${I.spark}</div></div><div class="small" style="color:#424245">Mình đã có dòng ít đường, vậy mà mỗi tháng vẫn có <b>420</b> lượt tìm không ra. Thêm 6 từ đồng nghĩa trước đã, chưa cần làm sản phẩm mới.</div></div></div>
     </div>`;
@@ -349,7 +349,7 @@
       // 5. EVS
       setStep(4, 'run'); setPct(80, 'Đang tính ra tiền');
       await sleep(500); log('bgnbd · ước lượng r, α, a, b trên 5.000 khách'); await sleep(500); log('evs · 412 khách có Khả năng còn mua < 30%'); log('evs · 6 chủ đề đủ mẫu, 4 chủ đề vào danh sách theo dõi', 'm');
-      setStep(4, 'done', 'Tổng 44,0 tr / tháng, chưa nhân độ tin');
+      setStep(4, 'done', 'Tổng 17,5 tr / tháng, chưa nhân độ tin');
       // 6. suggest
       setStep(5, 'run'); setPct(88, 'Đang viết gợi ý');
       for (let i = 1; i <= 6; i++) { await sleep(260); log(`bedrock · gợi ý ${i}/6 · số khớp bảng tính 100%`); cost += 0.03; }
